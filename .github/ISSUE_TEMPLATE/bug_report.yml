@@ -1,0 +1,27 @@
+name: Bug report
+description: Report an audit, installation or workflow problem.
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: 'Use a minimal synthetic example. Do not upload unpublished manuscripts, private reference libraries, account tokens or personal project records.'
+  - type: input
+    id: version
+    attributes:
+      label: Version and environment
+      description: Graduated Skills version, OS, Python version and assistant host when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Include the command or a small synthetic writing request.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true

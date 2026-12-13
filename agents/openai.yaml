@@ -1,0 +1,4 @@
+interface:
+  display_name: "Graduated Skills"
+  short_description: "Evidence-grounded thesis reviews and mechanism writing"
+  default_prompt: "Use $graduated-skills to draft or revise this thesis review using prior chapters, precise mechanisms and source-grounded citations, in my requested language."
