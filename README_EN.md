@@ -1,8 +1,8 @@
 # Graduated Skills
 
-[中文说明](README.md) · [GitHub repository](https://github.com/YongxuJin/graduated-skills)
+[中文说明](README.md) · [Project website](https://yongxujin.github.io/graduated-skills/) · [GitHub repository](https://github.com/YongxuJin/graduated-skills)
 
-An evidence-grounded workflow for thesis literature reviews and mechanism writing, with offline tools for reference inventories and review flags.
+Graduated Skills (repository: `graduated-skills`) is an open-source Codex skill for scientific writing, thesis literature reviews, and mechanism synthesis. It supports Chinese and English literature, academic editing, cross-chapter review of repeated claims, and reference-provenance records, with standalone offline audit tools.
 
 Graduated Skills helps an assistant organize literature by mechanism, avoid repeating detailed claims across chapters, and connect each statement to what a source actually measured. The skill can be used on its own. Separately installed Nature Skills can provide optional writing, reading, retrieval, and reference-checking adapters.
 

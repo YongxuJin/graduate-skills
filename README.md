@@ -1,8 +1,8 @@
 # Graduated Skills
 
-[English](README_EN.md) · [GitHub 仓库](https://github.com/YongxuJin/graduated-skills)
+[English](README_EN.md) · [项目主页](https://yongxujin.github.io/graduated-skills/) · [GitHub 仓库](https://github.com/YongxuJin/graduated-skills)
 
-用于学位论文综述与机制写作的证据工作流，附带可独立运行的离线引文清单与审查辅助程序。
+Graduated Skills（仓库名：`graduated-skills`）是一套用于科研论文、学位论文综述与机制写作的开源 Codex 技能，支持中英文文献整合、学术润色、跨章节具体论述去重及引文记录核查，并附带可独立运行的离线审查辅助程序。
 
 Graduated Skills 帮助助手按机制组织文献，检查跨章具体论述重复，并将结论对应到来源实际测量的内容。核心工作流可以独立使用。已另行安装的 Nature Skills 可作为写作、检索、阅读和引文核验的可选增强。
 

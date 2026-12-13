@@ -2,6 +2,7 @@
 
 ## 1.1.0 — Public distribution preparation
 
+- Added a bilingual project website and sitemap, and made the project name and writing capabilities explicit in both README introductions.
 - Made the core writing workflow usable without separately installed Nature Skills, while retaining optional adapters.
 - Added English and Chinese project documentation, software citation metadata, contribution guidance, and an explicit license.
 - Added a portable installer with preview, explicit upgrade, and backup behavior.

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Graduated Skills · 学位论文综述与机制写作 | Thesis reviews</title>
+  <meta name="description" content="Graduated Skills：用于学位论文综述与机制写作的开源证据工作流，支持来源核对、跨章具体论述复用检查与可选 Nature 适配器。An open-source workflow for evidence-grounded thesis reviews.">
+  <link rel="canonical" href="https://yongxujin.github.io/graduated-skills/">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Graduated Skills · 学位论文综述与机制写作">
+  <meta property="og:description" content="按机制组织综述，让论述回到实际证据。An open-source workflow for thesis reviews, source checking and cross-chapter claim review.">
+  <meta property="og:url" content="https://yongxujin.github.io/graduated-skills/">
+  <meta property="og:site_name" content="Graduated Skills">
+  <meta property="og:locale" content="zh_CN">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Graduated Skills",
+    "description": "An open-source, evidence-grounded workflow for thesis literature reviews and mechanism writing, with offline reference inventories and review flags.",
+    "url": "https://yongxujin.github.io/graduated-skills/",
+    "codeRepository": "https://github.com/YongxuJin/graduated-skills",
+    "license": "https://github.com/YongxuJin/graduated-skills/blob/main/LICENSE",
+    "version": "1.1.0",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Python 3.11 or newer",
+    "inLanguage": ["zh-CN", "en"],
+    "author": {
+      "@type": "Person",
+      "name": "YongxuJin",
+      "url": "https://github.com/YongxuJin"
+    },
+    "keywords": ["thesis literature review", "mechanism writing", "source verification", "学位论文综述", "跨章论述检查"]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light; --paper: #f7f6f2; --ink: #202723; --muted: #59645d; --line: #d8ddd6; --accent: #a64228; --soft: #eeeee6; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-underline-offset: .23em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 2px; }
+    p, h1, h2, h3 { margin: 0; }
+    .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: absolute; top: -100px; left: 1rem; z-index: 2; padding: .6rem 1rem; background: var(--ink); color: white; }
+    .skip:focus { top: 1rem; }
+    header { border-bottom: 1px solid var(--line); }
+    .header-row { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; font-weight: 650; letter-spacing: -.03em; text-decoration: none; font-size: 1.15rem; }
+    .mark { width: 24px; height: 28px; border: 1.5px solid currentColor; border-radius: 2px; position: relative; }
+    .mark::before, .mark::after { content: ""; position: absolute; left: 5px; right: 5px; height: 1.5px; background: currentColor; }
+    .mark::before { top: 8px; } .mark::after { top: 15px; right: 9px; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: .85rem; color: var(--muted); }
+    nav a { text-decoration: none; }
+    .hero { padding-block: 88px 68px; }
+    .eyebrow { font-size: .73rem; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); font-weight: 650; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.065em; line-height: 1.04; font-size: clamp(3rem, 7.5vw, 6.25rem); margin: 21px 0 29px; }
+    .hero-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: start; }
+    .lead { font-size: clamp(1.3rem, 2.2vw, 1.65rem); font-weight: 500; line-height: 1.65; letter-spacing: -.025em; }
+    .intro { margin-top: 15px; max-width: 35rem; color: var(--muted); font-size: 1rem; }
+    .english { border-left: 1px solid var(--line); padding-left: 28px; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    .english strong { display: block; color: var(--ink); font-size: 1.15rem; font-weight: 500; line-height: 1.55; margin-bottom: 10px; }
+    .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 32px; }
+    .button { display: inline-flex; min-height: 46px; padding: 9px 20px; align-items: center; justify-content: center; border: 1px solid var(--ink); border-radius: 5px; text-decoration: none; font-size: .9rem; font-weight: 550; }
+    .button.primary { background: var(--ink); color: var(--paper); }
+    .button.primary:hover { background: var(--accent); border-color: var(--accent); }
+    .button.secondary:hover { border-color: var(--accent); }
+    .install-link { margin-left: 6px; font-size: .9rem; }
+    .details { display: flex; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: .77rem; margin-top: 24px; }
+    .details span + span::before { content: "·"; margin-right: 20px; color: #9ca49d; }
+    .features { padding: 44px 0 56px; border-top: 1px solid var(--line); }
+    .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 26px; }
+    h2 { font-size: 1.25rem; font-weight: 550; letter-spacing: -.025em; }
+    .section-title p { color: var(--muted); font-size: .85rem; }
+    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+    .feature { padding-block: 25px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 28px 1fr; gap: 14px; }
+    .number { color: var(--accent); font-size: .73rem; padding-top: 4px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 1rem; font-weight: 600; line-height: 1.5; }
+    h3 span { display: block; margin-top: 4px; font-size: .8rem; font-weight: 450; color: var(--muted); }
+    .feature p { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+    .feature p[lang="en"] { font-size: .84rem; margin-top: 7px; line-height: 1.7; }
+    .boundary { background: var(--soft); border-left: 3px solid var(--accent); padding: 17px 21px; margin-top: 12px; font-size: .85rem; }
+    .boundary span { display: block; color: var(--muted); font-size: .8rem; margin-top: 5px; }
+    .setup { border-top: 1px solid var(--line); padding-block: 44px 64px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: start; }
+    .setup p { margin-top: 12px; color: var(--muted); font-size: .9rem; }
+    .setup p[lang="en"] { font-size: .84rem; }
+    .doc-links { margin-top: 21px; display: flex; flex-wrap: wrap; gap: 18px; font-size: .83rem; }
+    .terminal { background: #242d27; color: #f0f2e9; padding: 24px 26px; border-radius: 7px; }
+    .terminal-label { color: #c3cebf; font-size: .72rem; letter-spacing: .06em; }
+    pre { margin: 14px 0 0; overflow-x: auto; font-size: .83rem; line-height: 1.95; padding-bottom: 3px; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
+    .invoke { border-top: 1px solid #48544a; margin-top: 18px; padding-top: 16px; }
+    .invoke code { display: block; margin-top: 7px; color: #e4c39e; font-size: .96rem; }
+    footer { border-top: 1px solid var(--line); padding-block: 25px 32px; color: var(--muted); font-size: .76rem; }
+    .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 21px; }
+    .affiliation { margin-top: 13px; max-width: 62rem; color: #68726b; font-size: .72rem; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 40px); }
+      .header-row { min-height: 76px; }
+      nav { gap: 1rem; }
+      nav .nav-repo { display: none; }
+      .hero { padding-block: 56px 44px; }
+      h1 { margin-block: 18px 25px; }
+      .hero-body, .setup { grid-template-columns: 1fr; gap: 26px; }
+      .english { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+      .feature-grid { gap: 0 28px; }
+      .section-title { align-items: start; flex-direction: column; gap: 4px; }
+      .setup { padding-bottom: 44px; }
+      .terminal { padding: 21px; }
+    }
+    @media (max-width: 480px) {
+      .brand { font-size: 1rem; gap: .55rem; }
+      .mark { width: 21px; height: 25px; }
+      nav { font-size: .78rem; gap: .8rem; }
+      h1 { font-size: 3rem; }
+      .eyebrow { letter-spacing: .1em; font-size: .66rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .actions { gap: 10px; }
+      .button { padding-inline: 15px; }
+      .install-link { margin: 8px 0 0; flex-basis: 100%; }
+      .details { gap: 10px; }
+      .details span + span::before { margin-right: 10px; }
+      pre { font-size: .74rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文 · Skip to content</a>
+  <header>
+    <div class="wrap header-row">
+      <a class="brand" href="#overview" aria-label="Graduated Skills 首页"><span class="mark" aria-hidden="true"></span>Graduated Skills</a>
+      <nav aria-label="页面导航 / Page navigation">
+        <a href="#overview" lang="zh-CN">中文</a>
+        <a href="#english" lang="en">English</a>
+        <a class="nav-repo" href="https://github.com/YongxuJin/graduated-skills" lang="en">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section id="overview" class="hero" aria-labelledby="project-title">
+      <p class="eyebrow">OPEN SOURCE · 学位论文综述与机制写作</p>
+      <h1 id="project-title" lang="en">Graduated Skills</h1>
+      <div class="hero-body">
+        <div>
+          <p class="lead">让综述围绕机制展开，<br>让论述回到实际证据。</p>
+          <p class="intro">用于学位论文综述与机制写作的开源技能，帮助助手组织文献、核对来源，并检查前后章节重复展开的具体论述。</p>
+        </div>
+        <p id="english" class="english" lang="en"><strong>Evidence-grounded thesis reviews<br>and mechanism writing.</strong>Organize literature by mechanism, connect claims to what sources actually measured, and review detailed claim reuse across chapters. Use the core workflow independently, with optional local adapters.</p>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/YongxuJin/graduated-skills">GitHub 仓库 ↗</a>
+        <a class="button secondary" href="https://github.com/YongxuJin/graduated-skills/archive/refs/heads/main.zip">下载 ZIP <span lang="en">&nbsp;/ Download</span></a>
+        <a class="install-link" href="#install">安装与调用 <span lang="en">/ Get started</span> ↓</a>
+      </div>
+      <div class="details" aria-label="项目信息 / Project information"><span>MIT License</span><span>Python 3.11+</span><span>中文 · English</span></div>
+    </section>
+
+    <section class="features" aria-labelledby="features-title">
+      <div class="section-title">
+        <h2 id="features-title">从文献到论证</h2>
+        <p lang="en">A workflow from sources to synthesis.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="number" aria-hidden="true">01</span>
+          <div>
+            <h3>按机制组织综述<span lang="en">Mechanism-led reviews</span></h3>
+            <p>围绕问题、过程与条件起草、整合和润色，保留来源能够支持的技术细节。</p>
+            <p lang="en">Draft, integrate and polish around mechanisms, questions and conditions, with technical detail bounded by the evidence.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <span class="number" aria-hidden="true">02</span>
+          <div>
+            <h3>核对来源与证据<span lang="en">Evidence and source verification</span></h3>
+            <p>区分全文、相关章节、摘要和书目信息，记录文献资格与实际支持范围。</p>
+            <p lang="en">Track reading scope and source provenance, then check each claim against the material actually read.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <span class="number" aria-hidden="true">03</span>
+          <div>
+            <h3>检查跨章具体论述复用<span lang="en">Cross-chapter claim reuse checks</span></h3>
+            <p>比较具体事实、实验条件、定量结果和解释；结合离线引文与字面重叠提示进行复核。</p>
+            <p lang="en">Compare concrete facts, methods, results and interpretations, supported by offline reference and literal-overlap flags.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <span class="number" aria-hidden="true">04</span>
+          <div>
+            <h3>按需接入 Nature 适配器<span lang="en">Optional Nature Skills adapters</span></h3>
+            <p>核心工作流可独立使用；已另行安装的兼容模块可增强写作、检索、阅读和引文核验。</p>
+            <p lang="en">Work independently or use separately installed, compatible adapters for writing, discovery, reading and reference checks.</p>
+          </div>
+        </article>
+      </div>
+      <p class="boundary">不编造引文；来源、论证支持与跨章语义重复仍须作者逐项核对。<span lang="en">Never fabricate citations; authors must check the sources, claim support and substantive reuse.</span></p>
+    </section>
+
+    <section id="install" class="setup" aria-labelledby="install-title">
+      <div>
+        <h2 id="install-title">开始使用 <span lang="en">/ Get started</span></h2>
+        <p>下载并解压 ZIP，在仓库目录打开终端，使用 Python 3.11 或更新版本预览并安装。</p>
+        <p lang="en">Download and extract the ZIP, open a terminal in the repository directory, then preview and install with Python 3.11 or newer.</p>
+        <div class="doc-links">
+          <a href="https://github.com/YongxuJin/graduated-skills/blob/main/README.md">完整中文说明 ↗</a>
+          <a href="https://github.com/YongxuJin/graduated-skills/blob/main/README_EN.md" lang="en">English guide ↗</a>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-label">预览与安装 · PREVIEW &amp; INSTALL</div>
+        <pre><code>python --version
+python scripts/install_skill.py --dry-run
+python scripts/install_skill.py</code></pre>
+        <div class="invoke">
+          <div class="terminal-label">在 Codex 对话中调用 · INVOKE IN CODEX</div>
+          <code>$graduated-skills</code>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <p>Graduated Skills · <a href="https://github.com/YongxuJin">YongxuJin</a></p>
+        <div class="footer-links">
+          <a href="https://github.com/YongxuJin/graduated-skills/blob/main/LICENSE" lang="en">MIT License</a>
+          <a href="https://github.com/YongxuJin/graduated-skills/blob/main/SKILL.md" lang="en">Skill instructions</a>
+          <a href="https://github.com/YongxuJin/graduated-skills" lang="en">Source on GitHub ↗</a>
+        </div>
+      </div>
+      <p class="affiliation">本项目与 Nature、Springer Nature 及 Nature Index 无官方隶属或背书关系。<br><span lang="en">Not affiliated with or endorsed by Nature, Springer Nature or the Nature Index.</span></p>
+    </div>
+  </footer>
+</body>
+</html>
