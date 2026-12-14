@@ -1,4 +1,4 @@
 interface:
-  display_name: "Graduated Skills"
-  short_description: "Evidence-grounded thesis reviews and mechanism writing"
-  default_prompt: "Use $graduated-skills to draft or revise this thesis review using prior chapters, precise mechanisms and source-grounded citations, in my requested language."
+  display_name: "Graduate Skills"
+  short_description: "Thesis logic, chapter continuity and concrete academic prose"
+  default_prompt: "Use $graduate-skills to improve this thesis's logic, chapter connections and concrete expression, using the supplied evidence and my degree, discipline, language and format requirements."

@@ -49,13 +49,13 @@ def validate(root: Path = ROOT) -> dict:
     if not match:
         raise ValueError('Missing SKILL.md frontmatter')
     skill = yaml.safe_load(match.group(1))
-    if skill.get('name') != 'graduated-skills' or not skill.get('description'):
+    if skill.get('name') != 'graduate-skills' or not skill.get('description'):
         raise ValueError('Incorrect skill identity')
     version = skill['metadata']['version']
     ui = yaml.safe_load((root / 'agents/openai.yaml').read_text(encoding='utf-8'))
-    if ui['interface']['display_name'] != 'Graduated Skills':
+    if ui['interface']['display_name'] != 'Graduate Skills':
         raise ValueError('Incorrect display name')
-    if '$graduated-skills' not in ui['interface']['default_prompt']:
+    if '$graduate-skills' not in ui['interface']['default_prompt']:
         raise ValueError('Default prompt must contain the invocation')
     if not 25 <= len(ui['interface']['short_description']) <= 64:
         raise ValueError('UI short description length must be 25–64 characters')

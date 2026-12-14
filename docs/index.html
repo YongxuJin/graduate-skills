@@ -4,35 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f2">
-  <title>Graduated Skills · 学位论文综述与机制写作 | Thesis reviews</title>
-  <meta name="description" content="Graduated Skills：用于学位论文综述与机制写作的开源证据工作流，支持来源核对、跨章具体论述复用检查与可选 Nature 适配器。An open-source workflow for evidence-grounded thesis reviews.">
-  <link rel="canonical" href="https://yongxujin.github.io/graduated-skills/">
+  <title>Graduate Skills · 本硕博论文逻辑、章节衔接与学术写作 · 金永旭</title>
+  <meta name="description" content="Graduate Skills，由金永旭创立的开源 Codex 技能，帮助本科、硕士和博士论文完善论证逻辑、连接前后章节，将通用表达改写为具体表述，支持综述、机制写作、学术润色与引文记录核查。Open-source thesis writing skills by Jin Yongxu.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://yongxujin.github.io/graduate-skills/">
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Graduated Skills · 学位论文综述与机制写作">
-  <meta property="og:description" content="按机制组织综述，让论述回到实际证据。An open-source workflow for thesis reviews, source checking and cross-chapter claim review.">
-  <meta property="og:url" content="https://yongxujin.github.io/graduated-skills/">
-  <meta property="og:site_name" content="Graduated Skills">
+  <meta property="og:title" content="Graduate Skills · 本硕博论文逻辑与具体表达">
+  <meta property="og:description" content="金永旭创立的开源 Codex 技能：补齐论证、衔接章节、具体表达、追溯证据。Thesis logic, chapter continuity and concrete academic prose.">
+  <meta property="og:url" content="https://yongxujin.github.io/graduate-skills/">
+  <meta property="og:site_name" content="Graduate Skills">
   <meta property="og:locale" content="zh_CN">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
-    "name": "Graduated Skills",
-    "description": "An open-source, evidence-grounded workflow for thesis literature reviews and mechanism writing, with offline reference inventories and review flags.",
-    "url": "https://yongxujin.github.io/graduated-skills/",
-    "codeRepository": "https://github.com/YongxuJin/graduated-skills",
-    "license": "https://github.com/YongxuJin/graduated-skills/blob/main/LICENSE",
-    "version": "1.1.0",
+    "name": "Graduate Skills",
+    "alternateName": ["Graduated Skills", "graduate-skills"],
+    "description": "An open-source Codex skill for undergraduate, master's and doctoral thesis logic, chapter continuity, concrete academic expression, literature reviews and mechanism writing.",
+    "url": "https://yongxujin.github.io/graduate-skills/",
+    "codeRepository": "https://github.com/YongxuJin/graduate-skills",
+    "license": "https://github.com/YongxuJin/graduate-skills/blob/main/LICENSE",
+    "version": "2.0.0",
     "programmingLanguage": "Python",
     "runtimePlatform": "Python 3.11 or newer",
     "inLanguage": ["zh-CN", "en"],
     "author": {
       "@type": "Person",
-      "name": "YongxuJin",
+      "name": "金永旭",
+      "alternateName": "Jin Yongxu",
       "url": "https://github.com/YongxuJin"
     },
-    "keywords": ["thesis literature review", "mechanism writing", "source verification", "学位论文综述", "跨章论述检查"]
+    "keywords": ["thesis writing", "chapter continuity", "academic editing", "literature review", "本科论文", "硕士论文", "博士论文", "论文逻辑", "具体表达"]
   }
   </script>
   <style>
@@ -98,6 +101,11 @@
     .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 21px; }
     .affiliation { margin-top: 13px; max-width: 62rem; color: #68726b; font-size: .72rem; }
+    .toc { padding: 22px 0; border-top: 1px solid var(--line); }
+    .toc ul { display: flex; flex-wrap: wrap; gap: 10px 25px; padding: 0; margin: 12px 0 0; list-style: none; font-size: .9rem; }
+    .founder { padding-block: 30px 42px; }
+    .founder p { margin-top: 14px; max-width: 58rem; }
+    .founder .translation { color: var(--muted); font-size: .9rem; }
     @media (max-width: 760px) {
       .wrap { width: calc(100% - 40px); }
       .header-row { min-height: 76px; }
@@ -133,45 +141,60 @@
   <a class="skip" href="#main">跳至正文 · Skip to content</a>
   <header>
     <div class="wrap header-row">
-      <a class="brand" href="#overview" aria-label="Graduated Skills 首页"><span class="mark" aria-hidden="true"></span>Graduated Skills</a>
+      <a class="brand" href="#overview" aria-label="Graduate Skills 首页"><span class="mark" aria-hidden="true"></span>Graduate Skills</a>
       <nav aria-label="页面导航 / Page navigation">
         <a href="#overview" lang="zh-CN">中文</a>
         <a href="#english" lang="en">English</a>
-        <a class="nav-repo" href="https://github.com/YongxuJin/graduated-skills" lang="en">GitHub ↗</a>
+        <a class="nav-repo" href="https://github.com/YongxuJin/graduate-skills" lang="en">GitHub ↗</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap">
     <section id="overview" class="hero" aria-labelledby="project-title">
-      <p class="eyebrow">OPEN SOURCE · 学位论文综述与机制写作</p>
-      <h1 id="project-title" lang="en">Graduated Skills</h1>
+      <p class="eyebrow">OPEN SOURCE · 本科 · 硕士 · 博士</p>
+      <h1 id="project-title" lang="en">Graduate Skills</h1>
       <div class="hero-body">
         <div>
-          <p class="lead">让综述围绕机制展开，<br>让论述回到实际证据。</p>
-          <p class="intro">用于学位论文综述与机制写作的开源技能，帮助助手组织文献、核对来源，并检查前后章节重复展开的具体论述。</p>
+          <p class="lead">补齐论证，衔接章节，<br>把通用表达写具体。</p>
+          <p class="intro">Graduate Skills 是本硕博科研论文综述、机制写作与学术润色的开源 Codex 技能，支持跨章节论述去重与引文记录核查，解决实际的论文逻辑问题。</p>
         </div>
-        <p id="english" class="english" lang="en"><strong>Evidence-grounded thesis reviews<br>and mechanism writing.</strong>Organize literature by mechanism, connect claims to what sources actually measured, and review detailed claim reuse across chapters. Use the core workflow independently, with optional local adapters.</p>
+        <p id="english" class="english" lang="en"><strong>Thesis logic, chapter continuity<br>and concrete academic prose.</strong>An open-source Codex skill for undergraduate, master's and doctoral work. Connect each chapter's question, premises and contribution, replace vague claims with supported detail, and retain traceable evidence across disciplines.</p>
       </div>
       <div class="actions">
-        <a class="button primary" href="https://github.com/YongxuJin/graduated-skills">GitHub 仓库 ↗</a>
-        <a class="button secondary" href="https://github.com/YongxuJin/graduated-skills/archive/refs/heads/main.zip">下载 ZIP <span lang="en">&nbsp;/ Download</span></a>
+        <a class="button primary" href="https://github.com/YongxuJin/graduate-skills">GitHub 仓库 ↗</a>
+        <a class="button secondary" href="https://github.com/YongxuJin/graduate-skills/archive/refs/heads/main.zip">下载 ZIP <span lang="en">&nbsp;/ Download</span></a>
         <a class="install-link" href="#install">安装与调用 <span lang="en">/ Get started</span> ↓</a>
       </div>
       <div class="details" aria-label="项目信息 / Project information"><span>MIT License</span><span>Python 3.11+</span><span>中文 · English</span></div>
     </section>
 
+    <section class="toc" aria-labelledby="contents-title">
+      <h2 id="contents-title">目录 <span lang="en">/ Contents</span></h2>
+      <ul>
+        <li><a href="#founder">1. 创始人介绍</a></li>
+        <li><a href="#features-title">2. 主要用途</a></li>
+        <li><a href="#install">3. 安装与调用</a></li>
+        <li><a href="https://github.com/YongxuJin/graduate-skills#workflows">4. 工作流索引</a></li>
+        <li><a href="https://github.com/YongxuJin/graduate-skills/blob/main/references/design-review.md">5. 设计比较与改进</a></li>
+      </ul>
+    </section>
+    <section id="founder" class="founder" aria-labelledby="founder-title">
+      <h2 id="founder-title">1. 创始人介绍 <span lang="en">/ Founder</span></h2>
+      <p>大家好，我是 Graduate Skills 的创立者金永旭。预祝大家毕业顺利。</p>
+      <p class="translation" lang="en">Hello, I am Jin Yongxu (金永旭), founder of Graduate Skills. I wish you a smooth path to graduation.</p>
+    </section>
     <section class="features" aria-labelledby="features-title">
       <div class="section-title">
-        <h2 id="features-title">从文献到论证</h2>
-        <p lang="en">A workflow from sources to synthesis.</p>
+        <h2 id="features-title">2. 项目理念与主要用途</h2>
+        <p lang="en">From questions and evidence to a connected thesis.</p>
       </div>
       <div class="feature-grid">
         <article class="feature">
           <span class="number" aria-hidden="true">01</span>
           <div>
-            <h3>按机制组织综述<span lang="en">Mechanism-led reviews</span></h3>
-            <p>围绕问题、过程与条件起草、整合和润色，保留来源能够支持的技术细节。</p>
-            <p lang="en">Draft, integrate and polish around mechanisms, questions and conditions, with technical detail bounded by the evidence.</p>
+            <h3>处理实际论证缺口<span lang="en">Repair the argument</span></h3>
+            <p>明确问题、论点、证据与推理，定位缺失前提、概念漂移和没有回答的问题。</p>
+            <p lang="en">Locate missing premises, concept drift and unanswered questions, then revise the actual reasoning.</p>
           </div>
         </article>
         <article class="feature">
@@ -185,31 +208,31 @@
         <article class="feature">
           <span class="number" aria-hidden="true">03</span>
           <div>
-            <h3>检查跨章具体论述复用<span lang="en">Cross-chapter claim reuse checks</span></h3>
-            <p>比较具体事实、实验条件、定量结果和解释；结合离线引文与字面重叠提示进行复核。</p>
-            <p lang="en">Compare concrete facts, methods, results and interpretations, supported by offline reference and literal-overlap flags.</p>
+            <h3>连接章节并检查复用<span lang="en">Connect chapters and review reuse</span></h3>
+            <p>核对前章建立的结论、本章的独立任务和后章所需前提，保留必要承接，压缩重复展开。</p>
+            <p lang="en">Trace incoming premises and outgoing contributions; retain useful bridges and remove repeated demonstrations.</p>
           </div>
         </article>
         <article class="feature">
           <span class="number" aria-hidden="true">04</span>
           <div>
-            <h3>按需接入 Nature 适配器<span lang="en">Optional Nature Skills adapters</span></h3>
-            <p>核心工作流可独立使用；已另行安装的兼容模块可增强写作、检索、阅读和引文核验。</p>
-            <p lang="en">Work independently or use separately installed, compatible adapters for writing, discovery, reading and reference checks.</p>
+            <h3>把通用表达改写具体<span lang="en">Make the expression concrete</span></h3>
+            <p>写清对象、关系、适用条件、证据与边界，删除空泛判断和重复解释，适配不同专业。</p>
+            <p lang="en">Name the object, relationship, conditions and evidence without inventing detail or forcing every field to use numbers.</p>
           </div>
         </article>
       </div>
-      <p class="boundary">不编造引文；来源、论证支持与跨章语义重复仍须作者逐项核对。<span lang="en">Never fabricate citations; authors must check the sources, claim support and substantive reuse.</span></p>
+      <p class="boundary">核心可独立使用，也可按任务协作 Academic Research Skills、Scientific Agent Skills 与 Nature Skills。项目反馈记录帮助后续修改沿用作者已接受的规则；逻辑和证据仍需实际核读。<span lang="en">Use the standalone core or optional specialists. Project feedback records support later edits; machine flags do not certify scholarly correctness.</span></p>
     </section>
 
     <section id="install" class="setup" aria-labelledby="install-title">
       <div>
-        <h2 id="install-title">开始使用 <span lang="en">/ Get started</span></h2>
+        <h2 id="install-title">3. 安装与调用 <span lang="en">/ Get started</span></h2>
         <p>下载并解压 ZIP，在仓库目录打开终端，使用 Python 3.11 或更新版本预览并安装。</p>
         <p lang="en">Download and extract the ZIP, open a terminal in the repository directory, then preview and install with Python 3.11 or newer.</p>
         <div class="doc-links">
-          <a href="https://github.com/YongxuJin/graduated-skills/blob/main/README.md">完整中文说明 ↗</a>
-          <a href="https://github.com/YongxuJin/graduated-skills/blob/main/README_EN.md" lang="en">English guide ↗</a>
+          <a href="https://github.com/YongxuJin/graduate-skills/blob/main/README.md">完整中文说明 ↗</a>
+          <a href="https://github.com/YongxuJin/graduate-skills/blob/main/README_EN.md" lang="en">English guide ↗</a>
         </div>
       </div>
       <div class="terminal">
@@ -219,7 +242,7 @@ python scripts/install_skill.py --dry-run
 python scripts/install_skill.py</code></pre>
         <div class="invoke">
           <div class="terminal-label">在 Codex 对话中调用 · INVOKE IN CODEX</div>
-          <code>$graduated-skills</code>
+          <code>$graduate-skills</code>
         </div>
       </div>
     </section>
@@ -227,11 +250,12 @@ python scripts/install_skill.py</code></pre>
   <footer>
     <div class="wrap">
       <div class="footer-top">
-        <p>Graduated Skills · <a href="https://github.com/YongxuJin">YongxuJin</a></p>
+        <p>Graduate Skills · <a href="https://github.com/YongxuJin">YongxuJin</a></p>
         <div class="footer-links">
-          <a href="https://github.com/YongxuJin/graduated-skills/blob/main/LICENSE" lang="en">MIT License</a>
-          <a href="https://github.com/YongxuJin/graduated-skills/blob/main/SKILL.md" lang="en">Skill instructions</a>
-          <a href="https://github.com/YongxuJin/graduated-skills" lang="en">Source on GitHub ↗</a>
+          <a href="https://github.com/YongxuJin/graduate-skills/blob/main/references/design-review.md">设计比较与改进</a>
+          <a href="https://github.com/YongxuJin/graduate-skills/blob/main/LICENSE" lang="en">MIT License</a>
+          <a href="https://github.com/YongxuJin/graduate-skills/blob/main/SKILL.md" lang="en">Skill instructions</a>
+          <a href="https://github.com/YongxuJin/graduate-skills" lang="en">Source on GitHub ↗</a>
         </div>
       </div>
       <p class="affiliation">本项目与 Nature、Springer Nature 及 Nature Index 无官方隶属或背书关系。<br><span lang="en">Not affiliated with or endorsed by Nature, Springer Nature or the Nature Index.</span></p>

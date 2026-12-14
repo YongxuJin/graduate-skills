@@ -1,14 +1,17 @@
 cff-version: 1.2.0
-message: "If you use Graduated Skills in your work, cite this software and identify the version used."
+message: "If you use Graduate Skills in your work, cite this software and identify the version used."
 type: software
-title: "Graduated Skills"
-version: 1.1.0
+title: "Graduate Skills"
+version: 2.0.0
 authors:
-  - name: "Graduated Skills contributors"
+  - family-names: "Jin"
+    given-names: "Yongxu"
+  - name: "Graduate Skills contributors"
 abstract: >-
-  An evidence-grounded workflow for thesis literature reviews and mechanism
-  writing, with optional local skill adapters and offline reference-inventory
-  and review-flag helpers.
+  An open-source Codex skill for undergraduate, master's and doctoral thesis
+  literature reviews, mechanism writing and academic editing, with chapter
+  continuity checks, concrete expression, source records and project lessons.
+date-released: 2026-12-14
 keywords:
   - academic writing
   - literature review
@@ -16,5 +19,5 @@ keywords:
   - reference audit
   - thesis
 license: MIT
-repository-code: "https://github.com/YongxuJin/graduated-skills"
-url: "https://github.com/YongxuJin/graduated-skills"
+repository-code: "https://github.com/YongxuJin/graduate-skills"
+url: "https://yongxujin.github.io/graduate-skills/"

@@ -14,18 +14,18 @@ def build(out: Path) -> dict:
     report = validate()
     out = out.expanduser().resolve()
     out.mkdir(parents=True, exist_ok=True)
-    archive = out / ('graduated-skills-v' + report['version'] + '.zip')
+    archive = out / ('graduate-skills-v' + report['version'] + '.zip')
     files = source_files()
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as z:
         for path in files:
             relative = path.relative_to(ROOT)
-            name = (Path('graduated-skills') / relative).as_posix()
+            name = (Path('graduate-skills') / relative).as_posix()
             z.write(path, name)
     with zipfile.ZipFile(archive) as z:
         if z.testzip() is not None:
             raise ValueError('Archive integrity check failed')
         for path in files:
-            name = (Path('graduated-skills') / path.relative_to(ROOT)).as_posix()
+            name = (Path('graduate-skills') / path.relative_to(ROOT)).as_posix()
             if hashlib.sha256(z.read(name)).digest() != hashlib.sha256(path.read_bytes()).digest():
                 raise ValueError('Archive content differs from source: ' + name)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()

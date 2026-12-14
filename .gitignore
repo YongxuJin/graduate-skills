@@ -6,6 +6,7 @@ venv/
 .mypy_cache/
 build/
 dist/
+.graduate-skills/
 .graduated-skills/
 .codex/
 .env

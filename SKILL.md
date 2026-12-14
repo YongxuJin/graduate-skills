@@ -1,129 +1,155 @@
 ---
-name: graduated-skills
+name: graduate-skills
 description: >-
-  Draft, expand, integrate and polish thesis literature reviews and mechanism sections,
-  with cross-chapter claim reuse checks, evidence-grounded technical language and source verification.
-  Use for Graduated Skills, graduate-thesis reviews, mechanism synthesis or avoiding repetition of earlier chapters.
+  Improve logical completeness, chapter continuity and precise expression in undergraduate,
+  master's and doctoral theses. Draft, merge, revise or audit academic reviews and mechanism
+  sections, connect arguments across chapters, check substantive reuse and align claims with evidence.
 license: MIT
 metadata:
-  version: "1.1.0"
-  short-description: "Evidence-grounded thesis reviews and mechanism writing"
+  version: "2.0.0"
+  short-description: "Thesis logic, chapter continuity and precise expression"
 ---
 
-# Graduated Skills
+# Graduate Skills
 
-Produce thesis prose that an author can inspect, revise and trace to sources. Organize reviews by mechanisms
-and questions, not by a sequence of papers. Follow the author's current scope, language and reference policy.
-Finish the requested work without adding an outline-approval gate.
+Help authors produce logically complete, connected and precise academic prose. Establish what each
+section must contribute, connect it to available evidence and neighboring chapters, and replace
+empty generality with specific, supported relationships. Preserve the author's scientific judgment,
+current task, language and institution requirements.
 
-The core workflow and offline helper work without other skills, accounts or network services. Separately
-installed Nature Skills are optional adapters, not bundled components or official journal services.
+The core workflow works independently. Academic Research Skills, Scientific Agent Skills and Nature
+Skills are optional, separately installed adapters. Read only the applicable modules when needed;
+see [skill coordination](references/skill-coordination.md).
 
-## Match the task
+## Match the requested scope
 
-- Chapter drafting or substantial expansion defaults to approximately 20 new references, usually 18–22.
-- Paragraph extension retrieves evidence needed for the new claims; do not inflate the bibliography.
-- Language-only editing retains facts and citations unless the author asks for additional evidence.
-- Merging sections consolidates duplicate claims and renumbers citations without changing their support.
+- **Local polishing:** preserve facts, claim strength, terminology and citations; repair the named wording.
+- **Merging:** consolidate repeated arguments, preserve necessary evidence and reconcile citation numbering.
+- **Chapter drafting or expansion:** establish the section's role, integrate sources by question or mechanism,
+  and obtain evidence needed for new claims.
+- **Logic or whole-thesis review:** inspect the actual available chapters and trace dependencies, gaps,
+  contradictions and substantive reuse.
 
-Explicit user instructions override these defaults. Use the requested language; otherwise retain the project's
-language or the supplied draft's language. A Chinese author's existing preference remains Chinese; do not
-translate just because an adapter has an English or `zh-to-en` module name.
+Complete authorized, adequately specified work without adding an outline-approval stage. Ask only
+when a missing decision materially changes meaning, required output or authority. Continue independent
+work while that decision is pending. Do not turn a paragraph edit into a full research pipeline.
 
-## Optional adapters
+## Read project context and calibrate the thesis
 
-When an applicable adapter is installed, read its actual SKILL.md and relevant modules before using it.
-Otherwise follow this self-contained workflow and its linked guides, and do not claim the adapter was used.
+Read `.graduate-skills/context.json` when present; otherwise use the legacy
+`.graduated-skills/context.json`. Reuse supplied chapter maps, source records, terminology and accepted
+lessons. The current user instruction overrides stale project defaults. A filename such as "final"
+does not establish author approval.
 
-| Work | Optional adapter |
-|---|---|
-| New review or argument restructuring | `nature-writing`: review and related-work |
-| Local/final prose and terminology | `nature-polishing` |
-| Source discovery and metadata | `nature-academic-search`: multi-source-search and citation-verification |
-| Conflicting or final reference fields | `nature-ref-verifier` |
+Identify degree level, discipline, school requirements and chapter purpose only to the extent they
+matter now. Calibrate depth and contribution expectations to the actual program; do not impose a
+new theory, empirical experiment or journal-scale novelty on every thesis. Accuracy and evidence
+standards apply to undergraduate, master's and doctoral work alike.
 
-See [integration](references/nature-integration.md) for retrieval, close reading and document-output adapters.
-Do not guess their repositories, download them automatically or assume they share this project's license.
+Follow the author's requested language. Do not translate Chinese prose merely because an optional
+adapter labels its language module `zh-to-en`. Source counts, publication dates, journal profiles,
+citation styles and output formats come from the current task or project, not a universal quota.
 
-## Read previous work before adding content
+## Build the logical connection before polishing
 
-State the section's job and its connection to adjacent chapters. Read supplied previous passages and relevant
-working files. If `.graduated-skills/context.json` exists, use it to locate chapters, reference records and
-preferences. A filename such as “final” does not establish author approval.
+For substantial chapter work, identify:
 
-**Shared high-level conclusions may recur; specific descriptions should not.** Compare the substrate,
-organism, treatment, method, quantitative result, denominator and interpretation, not only matching wording.
-Changing a sentence or substituting a citation does not by itself create new content.
+1. the question and role of the current section;
+2. the concepts, findings or assumptions it receives;
+3. the evidence and reasoning it contributes;
+4. the propositions it establishes or leaves qualified;
+5. what the following section needs from those propositions.
 
-- Compress already developed definitions, experiments and detailed mechanisms into a necessary brief bridge.
-- A new condition, comparison or direct result can add substance; state what it adds without replaying the old case.
-- Keep necessary existing bridge citations separate from references counted as new.
-- Assess only the previous material actually available. Do not claim to have checked inaccessible conversation history.
+Use this map to detect missing premises, circular justification, incompatible comparisons and
+conclusions stronger than their support. A transition word cannot replace a missing logical link.
+Repair the relationship, reorder the content, qualify the inference or identify the evidence gap.
+See [thesis logic](references/thesis-logic.md) for degree calibration and chapter-interface checks.
 
-Keep a chapter-to-claim-to-source record. The helper flags literal overlap and reference reuse; it does not
-certify semantic novelty. See [project context and audit](references/project-context-and-audit.md).
+Give each paragraph a discernible job. Organize reviews by questions, mechanisms, comparisons or
+debates rather than a sequence of author summaries. Keep a representative example when it establishes
+a condition, mechanism or disagreement; compress interchangeable cases and repeated caveats.
 
-## Qualify sources and read evidence
+## Check substantive reuse across chapters
 
-The default high-selectivity profile accepts English papers in CAS major-category Zone 1 SCI/SCIE journals
-or official Nature Index source journals, preferring both. An explicit requirement for both uses the
-intersection. Authors in other disciplines may explicitly select a different field-appropriate peer-reviewed
-source policy; never silently relax the chosen policy.
+Shared high-level conclusions and necessary definitions may recur. Compare specific concepts, cases,
+datasets, methods, conditions, findings and interpretations to determine whether a passage adds substance.
+Changing wording or replacing a citation does not make the same detailed description new.
 
-Record qualification routes separately. JCR Q1, a subcategory rank, a different ranking service or a Nature
-publisher brand does not establish CAS major-category Zone 1 or Nature Index membership. Record the
-edition, source and check date. Include relevant literature in the requested languages. Chinese papers and
-authorized theses retain their actual publication type; do not assign them unverified SCI status.
+- Compress an already developed case into the premise needed here, or cross-reference it.
+- Retain a necessary bridge and the citation that supports it.
+- Use another finding from the same paper only when actually read and relevant to this section.
+- Separate previously used material from genuinely new evidence when the task requires new references.
+- State the coverage of the comparison; do not claim to have checked unavailable chapters.
 
-1. Inventory previously delivered references by DOI, normalized title and version relationships. Search
-   candidates and all references in a raw API response are not automatically previously cited literature.
-2. Prefer original research. Read methods and relevant results for load-bearing claims. Cite a review for its
-   own synthesis without presenting its cited experiments as originals personally read.
-3. Record the tested substrate/matrix, treatment, organism resolution, measured endpoint, quantity/denominator,
-   supported claim and important unmeasured outcomes.
-4. Distinguish full text, relevant sections, original abstract and metadata only. A title is not empirical evidence.
-5. An abstract supports what it reports, not unreported strains, doses, controls or causal steps.
-6. New core references should differ from prior references. Existing bridges do not count toward the new target;
-   obey an explicit all-new requirement if it disallows bridges.
+Literal-overlap flags are review candidates, not a plagiarism score or certificate of originality.
+Keep the chapter-to-proposition-to-source relationship in project records when useful.
 
-If a directly relevant study fails the requested journal policy, retain it in the internal evidence-boundary
-record. Its exclusion does not justify saying that no direct research exists. Continue authorized discovery
-and deliver supported prose with exact remaining gaps; do not fabricate or pad the count.
+## Replace general wording with supported specificity
 
-Read [evidence and novelty](references/evidence-and-novelty.md) when building or auditing the evidence record.
+Name the object or concept, the relationship or process, relevant conditions, supporting evidence and
+material boundary. Apply the elements the discipline and claim require; do not force numbers,
+instruments or experimental groups into every sentence.
 
-## Synthesize mechanisms
+Distinguish an observation, association, intervention effect, model estimate, interpretation and
+recommendation. Explain what a method measures and how far that result supports the conclusion.
+Delete unsupported generic judgments and redundant explanation; preserve meaningful high-level concepts.
 
-Give each paragraph one mechanistic job. Connect the input/treatment to a specific process or location,
-then to an organism/component response, a measured change and its bounded meaning. Leave unsupported
-arrows as identified inference or remove them.
+Never invent a detail to make prose sound precise. When information is absent, identify the missing
+fact, retrieve the needed evidence within scope or keep an explicit working placeholder. Use
+[precise expression](references/precise-expression.md) for cross-disciplinary examples and repairs.
 
-- Avoid author-by-author experimental catalogues and the replay of an author's own Results/Discussion.
-- Keep examples that establish conditions, mechanisms or disagreements; stop adding interchangeable cases.
-- Retain conditions that change interpretation: matrix, treatment, time, comparator, units and denominator.
-- Name the actual molecule, fraction, organism, reaction or measurement instead of only “important role” or “potential”.
-- Use only the taxonomic resolution supported by the paper; never manufacture species/strain names from a phylum or biomarker.
-- Explain what a technique measures and how far interpretation reaches; an instrument name is not a mechanism.
-- Match verbs to intervention, association, model inference, predicted function or hypothesis.
+## Verify evidence at its actual level
 
-Use the soil-carbon examples in the evidence guide only for that domain. Apply the corresponding endpoint
-distinctions in other disciplines rather than forcing soil-carbon vocabulary into them.
+Follow the author's source policy and disciplinary standards. Record any requested eligibility route,
+edition and provenance separately. Journal prestige, JCR Q1, CAS categories, Nature branding and Nature
+Index membership are different attributes; none proves that a paper supports a particular claim.
 
-## Merge, verify and deliver
+- Prefer primary sources for their own findings; attribute a review's synthesis as a synthesis.
+- Distinguish full-text reading, relevant-section reading, original abstract and metadata-only discovery.
+- Record the system or conceptual scope, evidence type, comparison, endpoint and important unmeasured outcomes.
+- Preserve assumptions, units, denominators, versions and temporal scope when they affect interpretation.
+- An abstract supports what it reports, not unreported details. A title or DOI is not empirical evidence.
+- Verify reference identity and fields; retain unresolved access or metadata conflicts as visible gaps.
+- Deduplicate actual adopted references by DOI/title/version relationships; raw search hits are not all
+  previously cited works or proof of comprehensive coverage.
 
-Consolidate repeated claims and endings before polishing sentences. Use `nature-polishing` when available,
-or apply the same fact-preserving terminology and evidence-strength checks directly. Check numbering,
-authors, title, formal volume year, online date, pages/article number and DOI. Do not use a DOI-title mismatch
-as support while it remains unresolved.
+Do not fabricate or pad a bibliography. Failure to obtain a source is not evidence that no research
+exists. If a load-bearing source is unavailable, narrow the affected claim and continue independent
+work. See [evidence and novelty](references/evidence-and-novelty.md).
 
-Default delivery: a short account of changes and actual adapters/tools used, complete prose with nearby
-citations, a consistent reference list, and only material reading/scope limitations. Respect requests for one
-paragraph or another format. Metadata checking is not full-text reading; literal matching is not semantic review.
+## Revise and learn within scope
 
-Keep project records in the author's project, not the global skill or a public repository. Skill Markdown is
-not the default thesis-delivery format. Honor the requested file type; Word is useful when the author asks
-for a thesis document without specifying another format.
+Make targeted changes and keep unaffected text stable. Recheck terms, claims, citations and downstream
+connections affected by the edit rather than repeating an unchanged whole-project audit.
 
-Read authorized reference libraries without modifying or importing entries unless requested. Main text is
-the default scope; preserve the author's SI preference and reuse a known batch choice. This skill provides
-a writing workflow, not standing authorization for system changes, uploads or external account actions.
+Read author-confirmed project lessons when relevant. Record explicit corrections and accepted targeted
+edits with their rationale, conditions and scope. Acceptance of a draft does not establish that every
+scientific assertion is verified or authorize a universal rule. See
+[feedback learning](references/feedback-learning.md).
+
+Learning here means traceable project records, not model-weight training or autonomous background
+rewrites. Apply already authorized lessons without asking for the same permission again. Generalize
+across projects or update installed/global skills only within the owner's actual authorization.
+
+## Use tools and adapters proportionately
+
+Read the selected adapter's real instructions and apply the current user's scope over its defaults.
+Use host-supported tools, models and formats; do not assume credentials, dependencies or unavailable
+services exist. State which adapters were actually used and their contribution.
+
+Offline helpers can inspect declared chapter maps, citation inventories, literal overlap or candidate
+vague wording. They cannot certify semantic coherence, source truth or publication readiness. Keep
+machine checks distinct from reading and academic judgment. See
+[project context and audit](references/project-context-and-audit.md).
+
+## Deliver the requested result
+
+Provide the complete requested prose or actionable review, nearby citations and a consistent reference
+list when applicable. Briefly state material changes, actual reading/comparison scope and remaining
+uncertainty. Include an outline, issue table or evidence map only when requested or useful to review a
+consequential structural change.
+
+Keep manuscripts, source libraries and project lessons in the author's project. Respect the requested
+file type and school format. Read authorized libraries without modifying or importing records unless
+asked. This writing workflow grants no standing permission for publication, account changes or other
+external actions.

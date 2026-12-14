@@ -19,7 +19,7 @@ def fixture_source(base: Path) -> Path:
         path = source / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("version-new: " + relative, encoding="utf-8")
-    for relative in (".git/config", "examples/private-note.txt", ".graduated-skills/context.json", "references/paper.pdf", "scripts/install_skill.py", "scripts/__pycache__/cached.pyc"):
+    for relative in (".git/config", "examples/private-note.txt", ".graduate-skills/context.json", "references/paper.pdf", "scripts/install_skill.py", "scripts/__pycache__/cached.pyc"):
         path = source / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("must not be installed", encoding="utf-8")
@@ -47,7 +47,7 @@ class InstallTests(unittest.TestCase):
     def test_existing_install_requires_upgrade_and_is_not_modified(self):
         with tempfile.TemporaryDirectory(prefix="graduated-install-") as directory:
             base = Path(directory);source = fixture_source(base)
-            target = base / "skills/graduated-skills"
+            target = base / "skills/graduate-skills"
             target.mkdir(parents=True)
             marker = target / "SKILL.md";marker.write_text("old-user-edits", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "--upgrade"):
@@ -58,7 +58,7 @@ class InstallTests(unittest.TestCase):
     def test_upgrade_backs_up_and_preserves_unknown_files(self):
         with tempfile.TemporaryDirectory(prefix="graduated-install-") as directory:
             base = Path(directory);source = fixture_source(base)
-            target = base / "skills/graduated-skills"
+            target = base / "skills/graduate-skills"
             target.mkdir(parents=True)
             (target / "SKILL.md").write_text("old-user-edits", encoding="utf-8")
             (target / "custom.txt").write_text("keep-custom", encoding="utf-8")
@@ -73,7 +73,7 @@ class InstallTests(unittest.TestCase):
     def test_source_and_nested_destinations_are_rejected(self):
         with tempfile.TemporaryDirectory(prefix="graduated-install-") as directory:
             base = Path(directory);source = fixture_source(base)
-            source.rename(base / "graduated-skills");source = base / "graduated-skills"
+            source.rename(base / "graduate-skills");source = base / "graduate-skills"
             before = {p.relative_to(source).as_posix(): p.read_bytes() for p in source.rglob("*") if p.is_file()}
             for parent in (base, source / "nested"):
                 with self.subTest(parent=parent), self.assertRaisesRegex(ValueError, "non-nested"):
@@ -88,7 +88,7 @@ class InstallTests(unittest.TestCase):
             result = installer.install_skill(source, skills, dry_run=True)
             self.assertEqual(result["status"], "dry_run")
             self.assertFalse(skills.parent.exists())
-            target = base / "existing/graduated-skills";target.mkdir(parents=True)
+            target = base / "existing/graduate-skills";target.mkdir(parents=True)
             (target / "SKILL.md").write_text("old", encoding="utf-8")
             upgraded = installer.install_skill(source, target.parent, upgrade=True, dry_run=True)
             self.assertEqual(upgraded["status"], "dry_run")
@@ -98,7 +98,7 @@ class InstallTests(unittest.TestCase):
     def test_incomplete_backup_does_not_overwrite_installation(self):
         with tempfile.TemporaryDirectory(prefix="graduated-install-") as directory:
             base = Path(directory);source = fixture_source(base)
-            target = base / "skills/graduated-skills";target.mkdir(parents=True)
+            target = base / "skills/graduate-skills";target.mkdir(parents=True)
             marker = target / "SKILL.md";marker.write_text("old-user-edits", encoding="utf-8")
 
             def unreadable_walk(path, *, followlinks=False, onerror=None):
@@ -132,11 +132,32 @@ class InstallTests(unittest.TestCase):
                 with redirect_stdout(stream):
                     self.assertEqual(installer.main(["--skills-dir", str(base / "skills"), "--dry-run"]), 0)
                 self.assertEqual(json.loads(stream.getvalue())["status"], "dry_run")
-                target = base / "skills/graduated-skills";target.mkdir(parents=True)
+                target = base / "skills/graduate-skills";target.mkdir(parents=True)
                 (target / "SKILL.md").write_text("old", encoding="utf-8")
                 with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
                     self.assertEqual(installer.main(["--skills-dir", str(base / "skills")]), 2)
                 self.assertEqual((target / "SKILL.md").read_text(encoding="utf-8"), "old")
+
+    def test_legacy_name_migration_preserves_full_old_install_outside_skills(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory); source = fixture_source(base)
+            legacy = base / "skills/graduated-skills"; legacy.mkdir(parents=True)
+            (legacy / "SKILL.md").write_text("original old skill", encoding="utf-8")
+            (legacy / "custom.txt").write_text("user custom material", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "--upgrade"):
+                installer.install_skill(source, base / "skills")
+            preview = installer.install_skill(source, base / "skills", upgrade=True, dry_run=True)
+            self.assertTrue(preview["legacy_migration"])
+            self.assertFalse((base / "skills/graduate-skills").exists())
+            result = installer.install_skill(source, base / "skills", upgrade=True)
+            self.assertEqual(result["status"], "migrated")
+            backup = Path(result["legacy_backup"])
+            self.assertFalse(backup.is_relative_to(base / "skills"))
+            self.assertEqual((backup / "custom.txt").read_text(encoding="utf-8"), "user custom material")
+            self.assertEqual((backup / "SKILL.md").read_text(encoding="utf-8"), "original old skill")
+            self.assertTrue(installer._is_legacy_alias(legacy))
+            self.assertIn("../graduate-skills/SKILL.md", (legacy / "SKILL.md").read_text(encoding="utf-8"))
+            self.assertTrue((Path(result["target"]) / "scripts/thesis_review.py").is_file())
 
 
 if __name__ == "__main__":

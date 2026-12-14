@@ -9,7 +9,7 @@ body:
     id: version
     attributes:
       label: Version and environment
-      description: Graduated Skills version, OS, Python version and assistant host when relevant.
+      description: Graduate Skills version, OS, Python version and assistant host when relevant.
     validations:
       required: true
   - type: textarea

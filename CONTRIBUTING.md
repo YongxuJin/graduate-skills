@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve Graduated Skills. Small changes backed by a reproducible case are especially useful.
+Thank you for helping improve Graduate Skills. Small changes backed by a reproducible case are especially useful.
 
 ## Report a problem
 

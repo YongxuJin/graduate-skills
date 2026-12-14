@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Meaningful offline invariants for the Graduated Skills audit helper."""
+"""Meaningful offline invariants for the Graduate Skills audit helper."""
 
 import json
 import io
@@ -9,7 +9,7 @@ import zipfile
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-import graduated_audit as audit
+import graduate_audit as audit
 
 
 def reference(doi="10.1000/new", number=1, title="A new soil carbon study"):
@@ -96,7 +96,7 @@ class AuditTests(unittest.TestCase):
         ref = reference()
         ref["eligibility"] = {"status": "verified", "route": "jcr_q1", "year": 2025, "source_url": "https://example.org"}
         ref["reading_level"] = "metadata_only"
-        result = audit.check_materials({"dois": [], "titles": [], "documents": []}, [ref], "结论[1]。", target=1, tolerance=0)
+        result = audit.check_materials({"dois": [], "titles": [], "documents": []}, [ref], "结论[1]。", target=1, tolerance=0, source_policy="cas1-or-ni")
         codes = {item["code"] for item in result["issues"]}
         self.assertIn("eligibility_provenance_incomplete", codes)
         self.assertIn("no_content_reading", codes)
@@ -189,12 +189,12 @@ class AuditTests(unittest.TestCase):
             base = Path(directory)
             chapter = base / "chapter.txt"
             chapter.write_text("前文实际引用doi:10.1000/chapter", encoding="utf-8")
-            state = base / ".graduated-skills"
+            state = base / ".graduate-skills"
             state.mkdir()
             ledger = state / "specific-claims.json"
             ledger.write_text('{"10.1000/state-copy": ["正文副本"]}', encoding="utf-8")
             report = state / "prior-inventory.json"
-            report.write_text('{"kind":"graduated-skills-inventory","dois":["10.1000/recursive-copy"]}', encoding="utf-8")
+            report.write_text('{"kind":"graduate-skills-inventory","dois":["10.1000/recursive-copy"]}', encoding="utf-8")
             with redirect_stdout(io.StringIO()):
                 self.assertEqual(audit.main(["inventory", "--paths", str(base), "--out", str(report)]), 0)
             result = json.loads(report.read_text(encoding="utf-8"))
@@ -209,13 +209,45 @@ class AuditTests(unittest.TestCase):
             chapter = base / "chapter.txt"
             chapter.write_text("原论文doi:10.1000/actual", encoding="utf-8")
             report = base / "inventory.json"
-            report.write_text('{"kind":"graduated-skills-inventory","dois":["10.1000/previous-report-only"]}', encoding="utf-8")
+            report.write_text('{"kind":"graduate-skills-inventory","dois":["10.1000/previous-report-only"]}', encoding="utf-8")
             with redirect_stdout(io.StringIO()):
                 self.assertEqual(audit.main(["inventory", "--paths", str(base), "--out", str(report)]), 0)
             result = json.loads(report.read_text(encoding="utf-8"))
             self.assertEqual(result["dois"], ["10.1000/actual"])
             self.assertNotIn(str(report.resolve()), result["scope"]["files_read"])
             self.assertEqual(chapter.read_text(encoding="utf-8"), "原论文doi:10.1000/actual")
+
+
+    def test_author_defined_book_does_not_require_journal_rank_or_volume(self):
+        book = {"number": 1, "title": "Synthetic history monograph", "authors": [{"family": "Example"}], "publisher": "Example Press", "year": 2020, "language": "en", "source_type": "book", "isbn": "synthetic-local-identifier", "reading_level": "relevant_sections", "reading_source": "author-provided primary text, chapter 2"}
+        result = audit.check_materials({"dois": [], "titles": [], "documents": []}, [book], "A source-grounded interpretation[1].")
+        self.assertEqual(result["status"], "no_machine_flags")
+        self.assertIsNone(result["reference_target"])
+        self.assertFalse(result["external_verification_performed"])
+
+    def test_strict_both_policy_does_not_accept_only_one_rank(self):
+        result = audit.eligibility_provenance(reference(), "cas1-and-ni")
+        self.assertIn("both_CAS_and_Nature_Index_routes_required", result["gaps"])
+
+    def test_explicit_source_policy_has_no_silent_language_exemption(self):
+        chinese = {"language": "zh"}
+        self.assertTrue(audit.eligibility_provenance(chinese, "author-defined")["provenance_fields_complete"])
+        self.assertFalse(audit.eligibility_provenance(chinese, "cas1-or-ni")["provenance_fields_complete"])
+        self.assertFalse(audit.eligibility_provenance(chinese, "cas1-and-ni")["provenance_fields_complete"])
+
+    def test_legacy_inventory_remains_readable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            prior = base / "old.json"; prior.write_text('{"kind":"graduated-skills-inventory","dois":[],"titles":[],"documents":[]}', encoding="utf-8")
+            refs = base / "refs.json"; refs.write_text(json.dumps([reference()]), encoding="utf-8")
+            draft = base / "draft.txt"; draft.write_text("Evidence[1].", encoding="utf-8")
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(audit.main(["check", "--prior", str(prior), "--references", str(refs), "--draft", str(draft), "--out", str(base / "report.json")]), 0)
+
+
+def load_tests(loader, tests, pattern):
+    tests.addTests(loader.loadTestsFromName("test_thesis_review"))
+    return tests
 
 
 if __name__ == "__main__":

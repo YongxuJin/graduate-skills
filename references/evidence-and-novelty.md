@@ -2,12 +2,15 @@
 
 ## Select sources without changing the policy
 
-Chapter-scale expansion normally targets about 20 new references, usually 18–22. Explicit scope and
-count instructions take precedence. A count is not a reason to include irrelevant work or invent records.
+Use the author's institution, discipline, degree, source types and current request to establish the
+source policy. Books, primary texts, archives, standards, conference papers, datasets and software can
+be appropriate evidence. Journal rankings are an explicit project profile, not a universal thesis rule.
+Use a reference-count target only when the author or project supplies it; keep a local edit local.
+A count is not a reason to include irrelevant work or invent records.
 
-The default profile accepts CAS major-category Zone 1 SCI/SCIE journals or official Nature Index
-source journals, preferring both. An explicit requirement for both uses the intersection. An author may
-select a different field-specific policy; state and apply that policy consistently.
+A project may request CAS major-category Zone 1 SCI/SCIE journals or official Nature Index source
+journals, or require both. Keep those two routes separate and use their intersection only when requested.
+Record a custom source policy and its assessment basis instead of assigning journal fields to a book or archive.
 
 - Record the CAS edition, major category and provenance. JCR Q1, subcategory Zone 1 and other ranking systems are different claims.
 - Verify Nature Index membership from the official source-journal list and record the access date. Publisher branding is not membership.
@@ -20,6 +23,8 @@ select a different field-specific policy; state and apply that policy consistent
 
 The helper checks whether provenance fields are present, not whether the cited source proves the
 qualification. Open the actual ranking/list or publication record. Unconfirmed eligibility remains unconfirmed.
+Failure to find a DOI in Crossref alone does not establish that the DOI or publication is fabricated.
+Check its registration agency, publisher and other authoritative records before disposition.
 If a directly relevant study fails the selected journal policy, record its existence and exclusion reason;
 do not infer that the field has no direct evidence.
 
@@ -27,49 +32,50 @@ do not infer that the field has no direct evidence.
 
 | Field | Record |
 |---|---|
-| Identity | DOI/PMID/publisher or authorized local source, title, authors, year, volume and pages/article number |
+| Identity | Source type, title, author/issuing body, date and a suitable DOI/ISBN/catalogue/archive identifier or source location |
 | Reading scope | Full text, relevant sections, original abstract or metadata only, with sections/source accessed |
-| System | Tested substrate and matrix, organism/strain resolution, treatment and comparator |
-| Endpoint | Measured flux, recovery, fraction, enzyme assay, gene, predicted function or model parameter |
-| Quantity | Units, time, comparison, denominator and material uncertainty |
-| Claim support | Exact claim and whether support is measured, associative, inferred or a review synthesis |
-| Boundary | Important unmeasured outcomes and conditions where transfer has not been tested |
+| Scope and material | The population, system, case, document, text, historical setting or conceptual domain actually examined |
+| Evidence and result | Observation, comparison, calculation, derivation, interpretation or documented outcome actually supplied |
+| Relevant detail | Definitions, context, source locations, comparison and uncertainty; quantities only when applicable |
+| Claim support | Exact proposition and whether support is observed, associative, causal, derived, interpretive or a review synthesis |
+| Boundary | Assumptions, alternative explanations, unexamined outcomes and limits of transfer |
 
 A downloaded file may be a login page, anti-bot response, abstract preview or references rather than
 the main body. Verify identity and body content. An abstract supports what it reports, not unreported
-strains, doses, controls, time periods or causal steps. Resolve numerical and wording inconsistencies
-against methods/results when possible; omit the affected detail if unresolved.
+conditions, comparisons, textual details or inferential steps. Resolve numerical, conceptual and wording
+inconsistencies against the relevant original material; omit an unresolved unsupported detail.
 
 ## Check substantive reuse
 
-Locate the actual earlier passages. Compare their substrate/system, organism, treatment, method,
-quantitative finding, denominator and interpretation. Changing wording or attaching a different citation
-does not make the same detailed mechanism new.
+Locate the actual earlier passages. Compare their object, proposition, case/material, conditions,
+evidence, reasoning and argumentative role. Changing wording or attaching a different citation
+does not make the same detailed argument or demonstration new.
 
 | Earlier content | New section |
 |---|---|
-| Experiment and result already developed | Keep only the necessary high-level bridge |
+| Case, derivation, experiment or result already developed | Keep only the necessary high-level bridge |
 | Broad conclusion only | Add direct evidence for the new section's mechanism or condition |
-| Indirect evidence or another matrix | New same-system evidence may add substance without replaying the old case |
+| Indirect evidence or another context | New directly applicable evidence may add substance without replaying the old case |
 | A fact is needed as a premise | Compress the bridge and identify the existing citation |
 
 A shared topic is not automatically duplicate content. State what the new comparison adds. The offline
 helper only identifies literal overlap and reference reuse, so semantic review must still read the passages.
 
-## Organisms, techniques and synthesis
+## Domain terms, methods and synthesis
 
-Use only supported taxonomic resolution. A phylum, lipid biomarker or predicted function does not
-license a species/strain name. Separate primary substrate use, cross-feeding and later reuse. Keep
-binomials, strains, genes, metabolites and abbreviations consistent.
+Use the level of identification supported by the source for named actors, concepts, objects and methods.
+Keep definitions, source versions and abbreviations consistent. An indicator, inferred category or general
+description does not establish a more specific identity, process or intention.
 
-Connect techniques to measured objects and bounded interpretation. Gene presence, expression,
-potential enzyme activity and in-situ process rate differ. A structural region, absorption band or spatial
-co-location does not alone identify every source or binding mechanism.
+Connect each method or interpretive framework to what it can establish. A model prediction, observed
+association, measured outcome, textual interpretation and causal explanation require different support.
+Do not upgrade one into another while making a sentence sound more concrete.
 
-Group findings by mechanisms, conditions and disagreements. Each paragraph has one mechanistic
-job. Keep conditions that determine meaning, not routine procedural detail. Match causal language to
-intervention, association, modeling, predicted function or hypothesis. Replace empty endings with the
-actual process and bounded result, and identify exactly which relationship remains uncertain.
+Group findings by mechanisms, conditions, explanations or disagreements appropriate to the discipline.
+Each paragraph has one argumentative job. Keep conditions that determine meaning, not routine procedural
+detail. Match causal language to intervention, association, modeling, interpretation or hypothesis.
+Replace empty endings with an explicit object, relation, basis and boundary. See
+[precise expression](precise-expression.md) for cross-disciplinary rewriting choices.
 
 ## Domain examples: soil carbon and contaminants
 

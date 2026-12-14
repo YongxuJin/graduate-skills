@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.0 — Graduate Skills
+
+- Renamed the project, skill invocation and canonical helper to Graduate Skills / graduate-skills.
+- Added founder Jin Yongxu (金永旭), linked bilingual contents and an undergraduate/master's/doctoral thesis focus.
+- Added chapter input/output contracts, substantive reuse review and cross-disciplinary concrete-expression guidance.
+- Recorded a source-bound comparison of Academic Research Skills, Scientific Agent Skills and Nature Skills, with36 thesis-specific adaptation proposals.
+- Added optional-adapter handoffs, project-scoped feedback records and offline outline/precision/lesson helpers.
+- Made source types, citation counts, language and ranking profiles task-dependent; preserved explicit CAS/NI profiles.
+- Added legacy installation backups, an old-name invocation alias and compatibility with version1 inventories.
+- Expanded meaningful offline tests and retained the distinction between machine flags and semantic/external verification.
+- Updated the project website and search metadata for the new name. Search indexing and ranking remain search-engine decisions.
+
 ## 1.1.0 — Public distribution preparation
 
 - Added a bilingual project website and sitemap, and made the project name and writing capabilities explicit in both README introductions.
